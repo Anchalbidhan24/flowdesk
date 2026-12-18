@@ -1,0 +1,26 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js build outputs
+/.next/
+/out/
+
+# Local environment secrets & local server auth database
+.env
+.env.*
+!.env.example
+/server/.env
+/server/.env.*
+!/server/.env.example
+/server/node_modules
+/server/dist/
+/server/uploads/
+/server/.uploads/
+/.flowdesk-data/
+
+# Misc
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts

@@ -1,0 +1,165 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
+}
+
+:root {
+  --background: #F8F7F4;
+  --foreground: #272727;
+  --card: #FFFFFF;
+  --card-foreground: #272727;
+  --popover: #FFFFFF;
+  --popover-foreground: #272727;
+  --primary: #272727;
+  --primary-hover: #3B3B38;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EFEEE9;
+  --secondary-foreground: #272727;
+  --muted: #F3F1EC;
+  --muted-foreground: #686761;
+  --accent: #EAE5F4;
+  --accent-foreground: #786494;
+  --destructive: #A65F75;
+  --border: #E8E5DE;
+  --input: #E8E5DE;
+  --ring: #272727;
+  --radius: 0.5rem;
+
+  /* Restrained Semantic Accents */
+  --sage-bg: #E4EBDD;
+  --sage-fg: #53664D;
+  --lavender-bg: #EAE5F4;
+  --lavender-fg: #786494;
+  --berry-bg: #F4E2E6;
+  --berry-fg: #A65F75;
+  --sand-bg: #F1E8D9;
+  --sand-fg: #806746;
+
+  /* Sidebar */
+  --sidebar: #F3F1EC;
+  --sidebar-foreground: #686761;
+  --sidebar-primary: #272727;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EAE5F4;
+  --sidebar-accent-foreground: #786494;
+  --sidebar-border: #E8E5DE;
+  --sidebar-ring: #272727;
+
+  /* Restrained Editorial Charts */
+  --chart-1: #272727;
+  --chart-2: #786494;
+  --chart-3: #53664D;
+  --chart-4: #806746;
+  --chart-5: #A65F75;
+}
+
+/* Warm surface contrast variants (preserving stored preference keys) */
+[data-pastel-variant="rose-petal"],
+[data-pastel-variant="mint-breeze"],
+[data-pastel-variant="sky-whisper"] {
+  --primary: #272727;
+  --primary-hover: #3B3B38;
+  --ring: #272727;
+  --sidebar-accent: #EAE5F4;
+  --sidebar-accent-foreground: #786494;
+}
+
+[data-pastel-variant="rose-petal"] {
+  --background: #F7F5F2;
+  --sidebar: #F1EEE8;
+}
+
+[data-pastel-variant="mint-breeze"] {
+  --border: #DFDCD4;
+  --input: #DFDCD4;
+}
+
+[data-pastel-variant="sky-whisper"] {
+  --background: #FAF9F6;
+  --sidebar: #F4F2ED;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+.pastel-card,
+.mono-panel {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.pastel-card-hover {
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.pastel-card-hover:hover {
+  background-color: #EFEEE9;
+  border-color: #DAD6CE;
+}
+
+.btn-pastel-primary {
+  background-color: #272727;
+  color: #FFFFFF;
+}
+
+.btn-pastel-primary:hover:not(:disabled) {
+  background-color: #3B3B38;
+}
