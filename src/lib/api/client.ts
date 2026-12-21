@@ -9,6 +9,20 @@ export class ApiClientError extends Error {
   }
 }
 
+export async function safeReadJson<T>(res: Response): Promise<T | null> {
+  const contentType = res.headers.get("content-type") || "";
+  const text = await res.text();
+  if (!text) return null;
+  if (!contentType.includes("application/json") && !text.trim().startsWith("{")) {
+    return null;
+  }
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    return null;
+  }
+}
+
 export async function apiRequest<T>(
   path: string,
   options: RequestInit = {}
@@ -29,17 +43,19 @@ export async function apiRequest<T>(
   });
 
   if (!res.ok) {
-    let message = `Request failed (${res.status})`;
-    let code: string | undefined;
-    try {
-      const body = (await res.json()) as { error?: string; code?: string };
-      if (body.error) message = body.error;
-      if (body.code) code = body.code;
-    } catch {
-      // ignore non-json error response
-    }
-    throw new ApiClientError(res.status, message, code);
+    const body = await safeReadJson<{ error?: string; code?: string }>(res);
+    const message =
+      body?.error ||
+      `Backend API returned HTTP ${res.status}. Confirm the Express server is running and BACKEND_INTERNAL_URL is set.`;
+    throw new ApiClientError(res.status, message, body?.code);
   }
 
-  return (await res.json()) as T;
+  const data = await safeReadJson<T>(res);
+  if (data === null) {
+    throw new ApiClientError(
+      502,
+      "Received non-JSON response from /api/v1. Confirm BACKEND_INTERNAL_URL points to the Express API."
+    );
+  }
+  return data;
 }

@@ -10,6 +10,7 @@ import { FlowdeskLogo } from "@/components/shared/flowdesk-logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { safeReadJson } from "@/lib/api/client";
 import {
   isFirebaseWebConfigured,
   signInWithFirebaseEmail,
@@ -88,12 +89,18 @@ export function LoginView() {
       credentials: "include",
       body: JSON.stringify({ idToken, rememberMe }),
     });
-    const data = (await res.json()) as {
+    const data = await safeReadJson<{
       error?: string;
       user?: AuthUser;
       expiresAt?: string;
       redirectTo?: string;
-    };
+    }>(res);
+    if (!data) {
+      setErrorMsg(
+        `Backend API is unreachable (HTTP ${res.status}). Confirm the Express backend is deployed and BACKEND_INTERNAL_URL is configured.`
+      );
+      return;
+    }
     if (!res.ok || !data.user) {
       setErrorMsg(data.error || "Firebase sign-in rejected by server.");
       return;
@@ -150,13 +157,20 @@ export function LoginView() {
         }),
       });
 
-      const data = (await res.json()) as {
+      const data = await safeReadJson<{
         ok?: boolean;
         error?: string;
         user?: AuthUser;
         expiresAt?: string;
         redirectTo?: string;
-      };
+      }>(res);
+
+      if (!data) {
+        setErrorMsg(
+          `Backend API is unreachable (HTTP ${res.status}). Confirm the Express backend is deployed and BACKEND_INTERNAL_URL is set in Vercel.`
+        );
+        return;
+      }
 
       if (!res.ok || !data.user) {
         setErrorMsg(data.error || "Sign-in failed. Check your credentials.");
