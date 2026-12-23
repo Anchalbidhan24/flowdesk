@@ -39,6 +39,20 @@ const SEEDED_TEST_ACCOUNTS = [
   },
 ];
 
+function formatFirebaseAuthError(err: unknown, fallback: string): string {
+  const raw = err instanceof Error ? err.message : fallback;
+  if (raw.includes("auth/configuration-not-found")) {
+    return "Firebase Authentication is not initialized yet for this project. Open Firebase Console -> Build -> Authentication -> click Get started, then enable Google and Email/Password.";
+  }
+  if (raw.includes("auth/unauthorized-domain")) {
+    return "This domain is not authorized in Firebase Auth. Add it under Firebase Console -> Authentication -> Settings -> Authorized domains.";
+  }
+  if (raw.includes("auth/operation-not-allowed")) {
+    return "This Firebase sign-in method is disabled. Enable Google and Email/Password under Firebase Console -> Authentication -> Sign-in method.";
+  }
+  return raw;
+}
+
 export function LoginView() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -122,7 +136,7 @@ export function LoginView() {
       await exchangeFirebaseToken(idToken);
     } catch (err) {
       setErrorMsg(
-        err instanceof Error ? err.message : "Google Firebase sign-in failed."
+        formatFirebaseAuthError(err, "Google Firebase sign-in failed.")
       );
     } finally {
       setIsSubmitting(false);
@@ -180,9 +194,10 @@ export function LoginView() {
       completeJwtRedirect(data);
     } catch (err) {
       setErrorMsg(
-        err instanceof Error
-          ? err.message
-          : "Could not reach the authentication server. Try again."
+        formatFirebaseAuthError(
+          err,
+          "Could not reach the authentication server. Try again."
+        )
       );
     } finally {
       setIsSubmitting(false);
