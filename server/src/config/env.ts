@@ -19,6 +19,17 @@ if (fs.existsSync(rootEnvLocalPath)) {
 const ephemeralJwtSecret = crypto.randomBytes(32).toString("hex");
 let warnedMissingJwt = false;
 
+function normalizePrivateKey(raw?: string): string {
+  let key = (raw || "").trim();
+  if (
+    (key.startsWith('"') && key.endsWith('"')) ||
+    (key.startsWith("'") && key.endsWith("'"))
+  ) {
+    key = key.slice(1, -1).trim();
+  }
+  return key.replace(/\\n/g, "\n").replace(/\r\n/g, "\n");
+}
+
 function resolveJwtSecret(): string {
   const configured =
     process.env.JWT_SECRET?.trim() || process.env.AUTH_SECRET?.trim();
@@ -64,7 +75,7 @@ export const env = {
   firebase: {
     projectId: process.env.FIREBASE_PROJECT_ID?.trim() || "",
     clientEmail: process.env.FIREBASE_CLIENT_EMAIL?.trim() || "",
-    privateKey: (process.env.FIREBASE_PRIVATE_KEY?.trim() || "").replace(/\\n/g, "\n"),
+    privateKey: normalizePrivateKey(process.env.FIREBASE_PRIVATE_KEY),
     serviceAccountJson: process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim() || "",
     get configured() {
       return Boolean(
