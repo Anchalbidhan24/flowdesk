@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 async function proxyToBackend(
   request: NextRequest,

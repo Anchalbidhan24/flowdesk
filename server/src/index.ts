@@ -6,7 +6,7 @@ import rateLimit from "express-rate-limit";
 import { env } from "./config/env.js";
 import { connectDatabase, getDatabaseStatus } from "./config/db.js";
 import { isFirebaseAdminConfigured } from "./config/firebase.js";
-import { errorHandler } from "./middleware/error.js";
+import { AppError, errorHandler } from "./middleware/error.js";
 import { ensureDemoWorkspaceSeeded } from "./seed/seed-database.js";
 import authRoutes from "./routes/auth.routes.js";
 import usersRoutes from "./routes/users.routes.js";
@@ -30,11 +30,18 @@ export function createApp() {
   app.use(
     cors({
       origin(origin, callback) {
-        if (!origin || env.corsOrigins.includes(origin)) {
+        const normalized = origin ? origin.trim().replace(/\/+$/, "") : "";
+        if (!normalized || env.corsOrigins.includes(normalized)) {
           callback(null, true);
           return;
         }
-        callback(new Error(`Origin ${origin} blocked by CORS policy.`));
+        callback(
+          new AppError(
+            403,
+            `Origin ${origin} is not allowed by CORS_ORIGIN.`,
+            "CORS_BLOCKED"
+          )
+        );
       },
       credentials: true,
     })

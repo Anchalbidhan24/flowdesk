@@ -49,7 +49,7 @@ export const env = {
   isProd: process.env.NODE_ENV === "production",
   corsOrigins: (process.env.CORS_ORIGIN || "http://localhost:3000,http://127.0.0.1:3000")
     .split(",")
-    .map((s) => s.trim())
+    .map((s) => s.trim().replace(/\/+$/, ""))
     .filter(Boolean),
   mongodbUri: process.env.MONGODB_URI?.trim() || "",
   get jwtSecret() {
